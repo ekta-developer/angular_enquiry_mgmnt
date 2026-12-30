@@ -1,0 +1,169 @@
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-9">
+      <header class="mb-4 text-center">
+        <p class="text-primary text-uppercase fw-semibold small mb-2">Enquiry management</p>
+        <h1 class="h2 fw-bold mb-2">Create a new enquiry</h1>
+        <p class="text-secondary mb-0">Enter the customer and enquiry details below.</p>
+      </header>
+
+      <section class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <form (submit)="$event.preventDefault(); onSaveEnquiry()">
+            <div class="row g-3">
+              <div class="col-12 col-md-4">
+                <label for="enquiryId" class="form-label">Enquiry ID</label>
+                <input
+                  id="enquiryId"
+                  [formField]="enquiryForm.enquiryId"
+                  class="form-control"
+                  type="number"
+                 
+                />
+                <div class="form-text">New enquiries start with ID 0.</div>
+              </div>
+
+              <div class="col-12 col-md-8">
+                <label for="customerName" class="form-label">Customer name</label>
+                <input
+                  id="customerName"
+                   [formField]="enquiryForm.customerName"
+                  class="form-control"
+                  type="text"
+                  placeholder="Enter the customer's name"
+                />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="customerEmail" class="form-label">Customer email</label>
+                <input
+                  id="customerEmail"
+                   [formField]="enquiryForm.customerEmail"
+                  class="form-control"
+                  type="email"
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="customerPhone" class="form-label">Customer phone</label>
+                <input
+                  id="customerPhone"
+                   [formField]="enquiryForm.customerPhone"
+                  class="form-control"
+                  type="tel"
+                  placeholder="Enter a phone number"
+                />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="categoryId" class="form-label">Category Name</label>
+                <select
+                  id="categoryId"
+                  class="form-select"
+                  [formField]="enquiryForm.categoryId"
+                >
+                  <option value="">Select a category</option>
+                  @for (category of categories(); track category.categoryId) {
+                    <option [value]="category.categoryId.toString()">{{ category.categoryName }}</option>
+                  }
+                </select>
+                @if (categoryLoadError()) {
+                  <div class="form-text text-danger">{{ categoryLoadError() }}</div>
+                } @else if (categoriesLoaded() && categories().length === 0) {
+                  <div class="form-text">No categories are available yet.</div>
+                }
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="statusId" class="form-label">Status</label>
+                <select
+                  id="statusId"
+                  class="form-select"
+                  [formField]="enquiryForm.statusId"
+                >
+                  <option value="">Select a status</option>
+                  @for (status of statuses(); track status.statusId) {
+                    <option [value]="status.statusId.toString()">{{ status.statusName }}</option>
+                  }
+                </select>
+                @if (statusLoadError()) {
+                  <div class="form-text text-danger">{{ statusLoadError() }}</div>
+                } @else if (statusesLoaded() && statuses().length === 0) {
+                  <div class="form-text">No active statuses are available.</div>
+                }
+              </div>
+
+              <!-- <div class="col-12 col-md-6">
+                <label for="enquiryType" class="form-label">Enquiry type</label>
+                <input
+                  id="enquiryType"
+                  class="form-control"
+                   [formField]="enquiryForm.enquiryType"
+                  type="text"
+                  placeholder="Enter the enquiry type"
+                />
+              </div> -->
+
+              <!-- <div class="col-12 col-md-6">
+                <label for="isConverted" class="form-label">Converted</label>
+                <select id="isConverted" name="isConverted" class="form-select">
+                  <option value="false" selected>No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </div> -->
+
+              <!-- <div class="col-12 col-md-6">
+                <label for="enquiryDate" class="form-label">Enquiry date</label>
+                <input
+                  id="enquiryDate"
+                  name="enquiryDate"
+                  class="form-control"
+                  type="datetime-local"
+                  required
+                />
+              </div> -->
+
+              <!-- <div class="col-12 col-md-6">
+                <label for="followUpDate" class="form-label">Follow-up date</label>
+                <input
+                  id="followUpDate"
+                  name="followUpDate"
+                  class="form-control"
+                  type="datetime-local"
+                />
+              </div> -->
+
+              <div class="col-12">
+                <label for="message" class="form-label">Message</label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                   [formField]="enquiryForm.message"
+                  rows="4"
+                  placeholder="Describe the customer's enquiry"
+                  
+                ></textarea>
+              </div>
+
+              <div class="col-12">
+                <label for="feedback" class="form-label">Feedback</label>
+                <textarea
+                  id="feedback"
+                  class="form-control"
+                  [formField]="enquiryForm.feedback"
+                  rows="3"
+                  placeholder="Add feedback, if available"
+                ></textarea>
+              </div>
+
+              <div class="col-12 pt-2">
+                <button class="btn btn-primary w-100" type="submit">Create enquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

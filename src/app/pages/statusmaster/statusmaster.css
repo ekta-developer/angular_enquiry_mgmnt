@@ -1,0 +1,21 @@
+.status-master-page {
+  color: #252c35;
+}
+
+.status-master-page .card {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.status-master-page .card-header h2,
+.status-master-page .card-header p {
+  color: #252c35;
+}
+
+.status-master-page .status-table {
+  min-width: 620px;
+}
+
+.status-master-page .form-check-input {
+  cursor: pointer;
+}
