@@ -1,6 +1,10 @@
 # PractiseEnquiry
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+This project has 3 forms that demonstrate how the forms in angular were made
+1) Template based form (category form)
+2) Reactive forms (status form)
+3) Signal form (enquiry form)
 
 ## Development server
 
